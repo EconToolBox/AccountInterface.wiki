@@ -36,7 +36,12 @@ double amount; //required
 Plugin plugin; //required
 
 
-Payment payment = new PaymentBuilder().setFrom(from).setAmount(amount).setCurrency(currency).setReason(reason).build(plugin);
+Payment payment = new PaymentBuilder()
+    .setFrom(from)
+    .setAmount(amount)
+    .setCurrency(currency)
+    .setReason(reason)
+    .build(plugin);
 ```
 
 ## Deploying a payment
