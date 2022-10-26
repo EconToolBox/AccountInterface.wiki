@@ -12,7 +12,7 @@ The player account is a wrapper that references a OfflinePlayer.
 
 ```java
 OfflinePlayer player;
-PlayerAccount account = AccountInterface.getGlobal().getPlayerAccount(player);
+PlayerAccount<?> account = AccountInterface.getGlobal().getPlayerAccount(player);
 ```
 
 ### Player Bank Account
@@ -21,7 +21,7 @@ The player may have bank accounts attached to the profile. This can be used to s
 
 ```java
 PlayerAccount account;
-Collection<BankAccount> bankAccounts = account.getBanks();
+Collection<BankAccount<?>> bankAccounts = account.getBanks();
 ```
 
 # Payment
@@ -49,7 +49,7 @@ Payment payment = new PaymentBuilder()
 Payments can be asynced, this is why it returns a ``CompletableFuture``
 
 ```java
-Account account;
+Account<?> account;
 Payment payment;
 CompletableFuture<Transaction> result = account.withdraw(payment);
 completableFuture<Transaction> result2 = account.deposit(payment);
