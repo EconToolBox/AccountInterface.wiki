@@ -12,7 +12,7 @@ The player account is a wrapper that references a OfflinePlayer.
 
 ```java
 OfflinePlayer player;
-PlayerAccount account = AccountInterface.getPlugin().getPlayerAccount(player);
+PlayerAccount account = AccountInterface.getGlobal().getPlayerAccount(player);
 ```
 
 ### Player Bank Account
