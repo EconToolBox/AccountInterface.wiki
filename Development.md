@@ -20,7 +20,7 @@ PlayerAccount<?> account = AccountInterface.getGlobal().getPlayerAccount(player)
 The player may have bank accounts attached to the profile. This can be used to separate the players money
 
 ```java
-PlayerAccount account;
+PlayerAccount<?> account;
 Collection<BankAccount<?>> bankAccounts = account.getBanks();
 ```
 
