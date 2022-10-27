@@ -47,8 +47,12 @@ By soft depends
 
 ```java
 public Optional<AccountInterfaceManager> getAccountInterfaceManager(){
-  Plugin accountInterfacePlugin = Bukkit.getPluginManager().getPlugin("AccountInterface");
-  if(accountInterfacePlugin == null || (!(accountInterfacePlugin instanceOf AccountInterface plugin))){
+  Plugin accountInterfacePlugin = Bukkit
+      .getPluginManager()
+      .getPlugin("AccountInterface");
+  if(
+      accountInterfacePlugin == null || 
+      (!(accountInterfacePlugin instanceOf AccountInterface plugin))){
     return Optional.empty();
   }
   return Optional.of(plugin.getManager());
@@ -58,8 +62,9 @@ public Optional<AccountInterfaceManager> getAccountInterfaceManager(){
 This has the benefit of just being a one-liner, however if you prefer to do the old vault method, then you can too (The above does this way under the hood, but caches the result). This method allows you to also get the ``Plugin`` of the implementation if you so prefer
 
 ```java
-RegisteredServiceProvider<AccountInterfaceManager> reg =
-				Bukkit.getServicesManager().getRegistration(AccountInterfaceManager.class);
+RegisteredServiceProvider<AccountInterfaceManager> reg = Bukkit
+                                .getServicesManager()
+                                .getRegistration(AccountInterfaceManager.class);
 AccountInterfaceManager manager = reg.getProvider();
 ```
 
