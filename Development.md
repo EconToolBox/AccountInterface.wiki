@@ -189,7 +189,38 @@ When it comes to actual transactions, there are 3 to choose from as of writing.
 
 > Please note that account balances cannot be below 0, so attempting to set the value lower or withdrawing more then what the account has will result in a fail
 
+#### Isolated Transactions
 
+If you require to do multiple transactions whereby if one fails, all should fail and not make any changes (example such as paying someone else, whereby a withdraw needs to occur to one account and a deposit of the same amount needs to occur to the other) then isolated transactions are the way to do it. 
 
+>> The accounts being used in the transaction need to be of ``AccountType`` 
 
- 
+In the following example, we will be paying an account ``£1``. 
+
+```java
+final AccountType payee;
+final AccountType payer;
+final BigDecimal amount = BigDecimal.ONE;
+final Currency currency;
+
+CompletableFuture<TransactionResult> result = new IsolatedTransaction(
+  accounts -> {
+    IsolatedAccount isolatedPayee = accounts.get(payee);
+    IsolatedAccount isolatedPayer = accounts.get(payer);
+
+    Payment withdrawPayment = new PaymentBuilder().setAmount(amount).setCurrency(currency).build();
+    CompletableFuture<SingleTransactionResult> withdraw = isolatedPayer.withdraw(withdrawPayment);
+
+    Payment depositPayment = new PaymentBuilder().setAmount(amount).setCurrency(currency).from(payer).build();
+    CompletableFuture<SingleTransactionResult> deposit = isolatedPayee.deposit(depositPayment);
+
+    return Arrays.asList(withdrawPayment, depositPayment);
+  },
+  payee, 
+  payer).start();
+```
+
+The magic behind the IsolatedTransaction comes mainly from the lamda. All accounts (2nd parameter and beyond) are converted into a ``IsolatedAccount``. These are then stored in a ``Map`` that is sent with the lamda (hence the ``get(payee)``). The transactions you wish to commit are then done on the isolated accounts so not to interact with the balance of the regular account. These are then all awaited for with the results then checked for any failures. If all passed, then the isolated accounts are then applied to the respected original account. 
+
+The isolated transaction needs to know what transactions to await for, therefore we return a collection that holds all of the transactions (hence the ``Arrays.asList(``). 
+
